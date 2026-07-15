@@ -1,0 +1,450 @@
+/* ==========================================
+   CONFIGURAÇÕES GERAIS / RESET
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', serif;
+}
+
+body {
+    background-color: #1a1a1a;
+    color: #2c3e50;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   CABEÇALHO FIXO
+   ========================================== */
+.header {
+    background-color: #111111;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 10%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav button {
+    background: none;
+    border: none;
+    color: #888888;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-family: sans-serif;
+    padding: 5px 10px;
+    transition: all 0.3s ease;
+}
+
+.nav button:hover,
+.nav button.active {
+    color: #ff4757;
+    border-bottom: 2px solid #ff4757;
+}
+
+/* ==========================================
+   ESTRUTURA DO LIVRO 3D (DESKTOP)
+   ========================================== */
+.book-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    perspective: 1800px; /* Profundidade 3D realista */
+}
+
+.book {
+    position: relative;
+    width: 450px;
+    height: 580px;
+    transition: transform 0.8s ease;
+}
+
+/* Folhas do Livro */
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left center; /* Dobradiça na borda esquerda */
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Frente e Verso das páginas */
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: #fdfbf7; /* Textura de papel antigo */
+    backface-visibility: hidden; /* Oculta a face de trás ao rotacionar */
+    padding: 2.5rem;
+    border-radius: 0 6px 6px 0;
+    box-shadow: inset 3px 0 10px rgba(0,0,0,0.05), 5px 5px 15px rgba(0,0,0,0.3);
+}
+
+/* O verso precisa iniciar rotacionado a 180 graus */
+.back {
+    transform: rotateY(180deg);
+    border-radius: 6px 0 0 6px;
+    background-color: #f9f6f0;
+    box-shadow: inset 15px 0 20px -10px rgba(0,0,0,0.15), -5px 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Classe aplicada via JS ao folhear */
+.paper.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* ==========================================
+   ESTILOS DE CAPA DURA (LIVRO)
+   ========================================== */
+.cover {
+    background: linear-gradient(135deg, #5d1c1c 0%, #3a1010 100%); /* Vermelho escuro imperial */
+    color: #f1f2f6;
+    border-left: 10px solid #270909;
+    box-shadow: 10px 10px 25px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-back {
+    background: linear-gradient(135deg, #3a1010 0%, #200808 100%);
+    border-right: 10px solid #200808;
+    color: #a4b0be;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-content {
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    padding: 2rem;
+    height: 90%;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-subtitle {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #eccc68; /* Dourado */
+    margin-bottom: 1rem;
+}
+
+.cover-title {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #ffffff;
+    line-height: 1.2;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.cover-title-back {
+    font-size: 1.5rem;
+    color: #eccc68;
+}
+
+.cover-deco {
+    font-size: 2rem;
+    margin: 1.5rem 0;
+}
+
+.cover-author {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #f1f2f6;
+}
+
+.btn-open-book {
+    margin-top: 1.5rem;
+    background-color: #eccc68;
+    color: #270909;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-open-book:hover {
+    background-color: #ffe082;
+}
+
+/* ==========================================
+   ELEMENTOS INTERNOS DAS FOLHAS
+   ========================================== */
+.page-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.page-number {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #999;
+    font-style: italic;
+}
+
+.book-title {
+    font-size: 1.8rem;
+    color: #3e2723;
+    border-bottom: 1px solid #e2d7c5;
+    padding-bottom: 8px;
+    margin-bottom: 1.2rem;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 3px solid #fff;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+}
+
+.text-block h3 {
+    color: #ff4757;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.text-block p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #444;
+    margin-bottom: 0.5rem;
+}
+
+/* Elementos da página decorativa/verso */
+.centralizado {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.decorativo {
+    font-size: 2.2rem;
+    color: #8d6e63;
+    margin-bottom: 1rem;
+}
+
+.quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #5d4037;
+}
+
+.autor {
+    font-size: 0.85rem;
+    color: #8d6e63;
+    margin-top: 5px;
+}
+
+/* ==========================================
+   CARDS DE TURISMO
+   ========================================== */
+.cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card {
+    background-color: #fff;
+    border: 1px solid #e8e1d5;
+    border-radius: 6px;
+    display: flex;
+    overflow: hidden;
+    height: 115px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.card img {
+    width: 100px;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 0.8rem;
+}
+
+.card-body h3 {
+    font-size: 0.95rem;
+    color: #3e2723;
+    margin-bottom: 0.3rem;
+}
+
+.card-body p {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   SOBRE MIM
+   ========================================== */
+.about-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    text-align: center;
+}
+
+.about-image img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.about-text p {
+    font-size: 0.85rem;
+    color: #444;
+    margin-bottom: 0.5rem;
+}
+
+.contact-box {
+    background-color: #f5f0e6;
+    padding: 0.6rem;
+    border-radius: 6px;
+    border-left: 3px solid #ff4757;
+    text-align: left;
+    width: 100%;
+}
+
+.contact-box h4 {
+    font-size: 0.85rem;
+    color: #3e2723;
+    margin-bottom: 0.2rem;
+}
+
+.contact-box p {
+    font-size: 0.75rem;
+    margin: 2px 0;
+}
+
+/* ==========================================
+   CONTROLES (BOTÕES DO RODAPÉ)
+   ========================================== */
+.book-controls {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.book-controls button {
+    background-color: #ff4757;
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: sans-serif;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+.book-controls button:hover:not(:disabled) {
+    background-color: #ff6b81;
+    transform: translateY(-2px);
+}
+
+.book-controls button:disabled {
+    background-color: #444;
+    color: #777;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ==========================================
+   RODAPÉ GERAL
+   ========================================== */
+.footer {
+    background-color: #111;
+    color: #666;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+    font-family: sans-serif;
+    z-index: 10;
+}
+
+/* ==========================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================== */
+@media (max-width: 600px) {
+    .book {
+        width: 90vw;
+        height: 600px;
+    }
+    .front, .back {
+        padding: 1.5rem;
+    }
+    .book-title {
+        font-size: 1.5rem;
+    }
+}
+/* ... (Todo o CSS anterior continua igual) ... */
+
+/* Estilo específico para a caixa de missão da página Quem Somos */
+.mission-box {
+    margin-top: 1.5rem;
+    background-color: #f5f0e6;
+    padding: 1.2rem;
+    border-radius: 8px;
+    border-right: 4px solid #ff4757; /* Detalhe na direita para as páginas ímpares */
+    font-style: italic;
+}
+
+.mission-box h4 {
+    color: #3e2723;
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Garanta que o container do livro tenha perspectiva suficiente */
+.book-container {
+    perspective: 2000px;
+}
